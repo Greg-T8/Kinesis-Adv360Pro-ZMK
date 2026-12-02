@@ -519,6 +519,7 @@
 
 		minus {
 			timeout-ms            = <500>;
+			require-prior-idle-ms = <1>;
 			key-positions         = <41 55>;
 			bindings              = <&mm_minus>;
 			layers                = <COMBOLAYERS>;
