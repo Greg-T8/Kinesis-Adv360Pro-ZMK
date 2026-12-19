@@ -204,12 +204,12 @@
 		// Modifier Combos
 		// -------------------------------------------------------------------------
 
-		// Left hand CTRL+SHIFT
-		left-hand-control-shift {
+		// Send Shift+Enter from the left-hand D+F chord.
+		left-hand-shift-enter {
 			timeout-ms            = <COMBO_TERM_FAST>;
 			require-prior-idle-ms = <COMBO_IDLE_SLOW>;
 			key-positions         = <31 32>;
-			bindings              = <&kp LC(LEFT_SHIFT)>;
+			bindings              = <&kp LS(ENTER)>;
 			layers                = <COMBOLAYERS>;
 		};
 
@@ -252,12 +252,12 @@
 			layers                = <COMBOLAYERS>;
 		};
 
-		// Send Shift+Enter.
+		// Restore Ctrl+Z undo.
 		undo {
 			timeout-ms            = <COMBO_TERM_SLOW>;
 			require-prior-idle-ms = <COMBO_IDLE_SLOW>;
 			key-positions         = <32 33>;
-			bindings              = <&kp LS(ENTER)>;
+			bindings              = <&kp LC(Z)>;
 			layers                = <COMBOLAYERS>;
 		};
 
