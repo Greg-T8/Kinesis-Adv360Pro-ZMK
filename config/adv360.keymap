@@ -252,11 +252,12 @@
 			layers                = <COMBOLAYERS>;
 		};
 
+		// Send Shift+Enter.
 		undo {
 			timeout-ms            = <COMBO_TERM_SLOW>;
 			require-prior-idle-ms = <COMBO_IDLE_SLOW>;
 			key-positions         = <32 33>;
-			bindings              = <&kp LC(Z)>;
+			bindings              = <&kp LS(ENTER)>;
 			layers                = <COMBOLAYERS>;
 		};
 
