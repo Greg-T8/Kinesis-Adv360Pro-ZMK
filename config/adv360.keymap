@@ -2,7 +2,11 @@
 // Program: adv360.keymap
 // Description: Kinesis Advantage 360 Pro ZMK configuration with home row mods,
 //              extensive combos, and optimized timing for fast typing
-// Author: Greg Tate
+// Context: Kinesis Advantage 360 Pro firmware configuration
+// Author: Greg Tate & coding agent
+// Last Modified: 2027-01-02
+// Revision History:
+//   2027-01-02 - Restore Ctrl+Shift on D+F hold; rename esc_acl to chord_ht
 // -------------------------------------------------------------------------
 
 #include <behaviors.dtsi>
@@ -204,12 +208,12 @@
 		// Modifier Combos
 		// -------------------------------------------------------------------------
 
-		// Send Shift+Enter from the left-hand D+F chord.
+		// Hold D+F for CTRL+SHIFT, tap for Shift+Enter.
 		left-hand-shift-enter {
 			timeout-ms            = <COMBO_TERM_FAST>;
 			require-prior-idle-ms = <COMBO_IDLE_SLOW>;
 			key-positions         = <31 32>;
-			bindings              = <&kp LS(ENTER)>;
+			bindings              = <&chord_ht LC(LSHFT) LS(ENTER)>;
 			layers                = <COMBOLAYERS>;
 		};
 
@@ -248,7 +252,7 @@
 			timeout-ms            = <COMBO_TERM_SLOW>;
 			require-prior-idle-ms = <COMBO_IDLE_SLOW>;
 			key-positions         = <30 31>;
-			bindings              = <&esc_acl LA(LCTRL) ESC>;
+			bindings              = <&chord_ht LA(LCTRL) ESC>;
 			layers                = <COMBOLAYERS>;
 		};
 
@@ -737,8 +741,8 @@
             require-prior-idle-ms = <PRIOR_IDLE>;
         };
 
-		// ESC with ALT+CTRL hold option
-		esc_acl: esc_alt_ctrl_left {
+		// Combo chords: hold for modifiers, tap for a key
+		chord_ht: chord_hold_tap {
 			compatible                 = "zmk,behavior-hold-tap";
 			#binding-cells             = <2>;
 			bindings                   = <&kp>, <&kp>;
